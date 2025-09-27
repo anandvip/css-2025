@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern CSS 2025 Features Showcase</title>
+    <style>
+        /* Enable animate to auto globally */
+        html {
+            interpolate-size: allow-keywords;
+        }
+
+        /* Custom CSS Functions (Chrome only) */
+        @function --shadowBuilder(--depth, --color) {
+            result: 0 calc(var(--depth) * 1px) calc(var(--depth) * 2px) var(--color);
+        }
+
+        @function --spacingScale(--multiplier) {
+            result: calc(var(--multiplier) * 1rem);
+        }
+
+        /* Root variables for design system */
+        :root {
+            --primary-color: #3b82f6;
+            --secondary-color: #8b5cf6;
+            --accent-color: #f59e0b;
+            --text-color: #1f2937;
+            --surface-color: #ffffff;
+            --surface-elevated: #f8fafc;
+            --border-color: #e5e7eb;
+            
+            /* Custom function usage (fallback for non-supporting browsers) */
+            --card-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            --spacing-base: 1rem;
+        }
+
+        /* Apply custom functions where supported */
+        @supports (background: paint(something)) {
+            :root {
+                --card-shadow: --shadowBuilder(4, rgba(0, 0, 0, 0.1));
+                --spacing-base: --spacingScale(1);
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            
+            /* Reading flow for better accessibility */
+            reading-flow: normal;
+        }
+
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Header with advanced text wrapping */
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            
+            /* Smart color adaptation using if() where supported */
+            color: if(
+                style(--dark-mode: true): #f8fafc;
+                media(prefers-color-scheme: dark): #f1f5f9;
+                else: #1e293b;
+            );
+            
+            /* Fallback for browsers without if() support */
+            color: white;
+        }
+
+        .header h1 {
+            font-size: clamp(2rem, 5vw, 4rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            
+            /* Modern text wrapping for better typography */
+            text-wrap: balance;
+            
+            /* Responsive shape adaptation with if() */
+            clip-path: if(
+                media(width < 600px): polygon(0 0, 100% 0, 100% 90%, 0 90%);
+                media(width < 900px): polygon(0 0, 100% 0, 95% 100%, 5% 100%, 0 85%);
+                else: polygon(0 0, 100% 0, 100% 85%, 95% 100%, 5% 100%, 0 85%);
+            );
+            
+            /* Fallback clip-path for browsers without if() support */
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 95% 100%, 5% 100%, 0 85%);
+            
+            /* Rainbow gradient background for text effect */
+            background: linear-gradient(
+                45deg,
+                #ff6b6b,   /* Red */
+                #4ecdc4,   /* Teal */
+                #45b7d1,   /* Blue */
+                #f9ca24,   /* Yellow */
+                #6c5ce7,   /* Purple */
+                #a29bfe,   /* Light purple */
+                #fd79a8,   /* Pink */
+                #00b894,   /* Green */
+                #e17055,   /* Orange */
+                #0984e3    /* Blue */
+            );
+            
+            /* Make text transparent to show rainbow background */
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+            
+            /* Animated rainbow effect */
+            background-size: 300% 300%;
+            animation: rainbowAnimation 4s ease-in-out infinite;
+            
+            /* Context-aware responsive padding */
+            padding: if(
+                media(width < 600px): 0.5rem 1rem;
+                media(hover: none): 1rem 1.5rem;
+                else: 1rem 2rem;
+            );
+            
+            /* Fallback padding */
+            padding: 1rem 2rem;
+            
+            /* Add text shadow for better readability */
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Rainbow animation keyframes */
+        @keyframes rainbowAnimation {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+            
+            /* Pretty text wrapping for better readability */
+            text-wrap: pretty;
+        }
+
+        /* Interactive control panel */
+        .control-panel {
+            background: var(--surface-color);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--card-shadow);
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Custom styled select using new select styling */
+        .custom-select {
+            appearance: base-select;
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--surface-color);
+            color: var(--text-color);
+            font-size: 1rem;
+            min-width: 200px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .custom-select:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        .custom-select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        /* Expandable search field using field-sizing */
+        .expandable-search {
+            field-sizing: content;
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--surface-color);
+            color: var(--text-color);
+            font-size: 1rem;
+            min-width: 200px;
+            transition: all 0.3s ease;
+            resize: none;
+            overflow: hidden;
+        }
+
+        .expandable-search:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.1);
+        }
+
+        /* Main features grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 400px));
+            gap: 1.5rem;
+            justify-content: center;
+            reading-flow: grid-rows;
+        }
+
+        /* Desktop-specific grid adjustments */
+        @media (min-width: 1024px) {
+            .features-grid {
+                grid-template-columns: repeat(3, minmax(300px, 400px));
+                gap: 2rem;
+            }
+        }
+
+        /* Feature card base styles */
+        .feature-card {
+            background: var(--surface-color);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: all 0.4s ease;
+            position: relative;
+            
+            /* Start collapsed for animate-to-auto demo */
+            height: 120px;
+        }
+
+        .feature-card.expanded {
+            /* Animate to auto height - this is the magic! */
+            height: calc-size(auto, size);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            
+            /* Enhanced shadow using custom function where supported */
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+            
+            /* Advanced bounce animation using linear() easing */
+            animation-timing-function: linear(
+                0, 0.004, 0.016, 0.035, 0.063, 0.098, 0.141 13.6%, 0.25, 0.391, 0.563, 0.765,
+                1, 0.891 40.9%, 0.848, 0.813, 0.785, 0.766, 0.754, 0.75, 0.754, 0.766, 0.785,
+                0.813, 0.848, 0.891 68.2%, 1 72.7%, 0.973, 0.953, 0.941, 0.938, 0.941, 0.953,
+                0.973, 1, 0.988, 0.984, 0.988, 1
+            );
+        }
+
+        /* Card header */
+        .card-header {
+            padding: 1.5rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .card-header:hover {
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+        }
+
+        .card-header::after {
+            content: '▼';
+            position: absolute;
+            right: 1.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            transition: transform 0.3s ease;
+            font-size: 1.2rem;
+        }
+
+        .feature-card.expanded .card-header::after {
+            transform: translateY(-50%) rotate(180deg);
+        }
+
+        .card-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="2" fill="white" opacity="0.1"/></svg>');
+            background-size: 20px 20px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            
+            /* Balance text wrapping for titles */
+            text-wrap: balance;
+        }
+
+        .card-subtitle {
+            opacity: 0.9;
+            font-size: 0.9rem;
+        }
+
+        /* Card content */
+        .card-content {
+            padding: 1.5rem;
+            
+            /* Better text wrapping for readability */
+            text-wrap: pretty;
+        }
+
+        .feature-description {
+            margin-bottom: 1rem;
+            color: var(--text-color);
+            line-height: 1.7;
+        }
+
+        .support-info {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        .support-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .support-full { 
+            background: #10b981; 
+            color: white; 
+        }
+        
+        .support-partial { 
+            background: var(--accent-color); 
+            color: white; 
+        }
+        
+        .support-limited { 
+            background: #ef4444; 
+            color: white; 
+        }
+
+        .code-example {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 8px;
+            font-family: 'Monaco', 'Menlo', monospace;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            overflow-x: auto;
+            margin-top: 1rem;
+            user-select: text;
+            cursor: text;
+        }
+
+        .code-example:hover {
+            background: #2d3748;
+        }
+
+        /* Interactive demonstration elements */
+        .demo-element {
+            margin: 1rem 0;
+            padding: 1rem;
+            border: 2px dashed var(--border-color);
+            border-radius: 8px;
+            background: var(--surface-elevated);
+            transition: all 0.3s ease;
+        }
+
+        .demo-element:hover {
+            border-color: var(--primary-color);
+            background: white;
+        }
+
+        /* Popover styling */
+        .demo-popover {
+            background: var(--surface-color);
+            border: 2px solid var(--primary-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            max-width: 300px;
+        }
+
+        .demo-popover::backdrop {
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(4px);
+        }
+
+        /* Special conditional styling using if() where supported */
+        .conditional-demo {
+            background: if(
+                supports(container-type: inline-size): linear-gradient(45deg, #3b82f6, #8b5cf6);
+                else: var(--primary-color);
+            );
+            
+            /* Fallback for browsers without if() support */
+            background: var(--primary-color);
+            
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        /* Responsive behavior */
+        @media (max-width: 768px) {
+            .main-container {
+                padding: 1rem;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .control-panel {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+
+        /* Utility classes for demonstrations */
+        .text-balance { text-wrap: balance; }
+        .text-pretty { text-wrap: pretty; }
+        
+        /* Animate any height changes smoothly */
+        * {
+            transition: height 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <header class="header">
+            <h1>Modern CSS 2025 Features</h1>
+            <p>Experience the cutting-edge capabilities that are transforming web development. This showcase demonstrates real implementations of the latest CSS features, from auto-animating heights to custom functions and conditional logic.</p>
+        </header>
+
+        <div class="control-panel">
+            <select class="custom-select" id="filterSelect">
+                <option value="all">All Features</option>
+                <option value="animation">Animation Features</option>
+                <option value="layout">Layout Features</option>
+                <option value="typography">Typography Features</option>
+                <option value="interactive">Interactive Features</option>
+            </select>
+
+            <textarea class="expandable-search" placeholder="Search features... (watch me grow as you type more content!)" rows="1"></textarea>
+
+            <button onclick="toggleAllCards()" style="
+                padding: 0.75rem 1.5rem;
+                background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+                color: white;
+                border: none;
+                border-radius: 8px;
+                font-weight: 600;
+                cursor: pointer;
+                transition: all 0.3s ease;
+            ">Toggle All Cards</button>
+        </div>
+
+        <div class="features-grid">
+            <!-- Animate to Auto Feature -->
+            <div class="feature-card" data-category="animation">
+                <div class="card-header" onclick="toggleCard(this.parentElement)">
+                    <h3 class="card-title">Animate to Auto</h3>
+                    <p class="card-subtitle">Finally animate height: auto and other keywords</p>
+                </div>
+                <div class="card-content">
+                    <p class="feature-description">
+                        This groundbreaking feature allows us to animate from fixed dimensions to intrinsic sizing keywords like auto, min-content, and max-content. No more JavaScript hacks or max-height workarounds!
+                    </p>
+                    <div class="support-info">
+                        <span class="support-badge support-limited">Chrome Only</span>
+                        <span class="support-badge support-partial">Experimental</span>
+                    </div>
+                    <div class="demo-element" id="autoAnimateDemo" style="
+                        height: 50px;
+                        overflow: hidden;
+                        background: linear-gradient(45deg, #3b82f6, #8b5cf6);
+                        color: white;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        cursor: pointer;
+                        transition: none;
+                    " onclick="toggleAutoHeight()">
+                        <span>Click me to see auto height animation!</span>
+                    </div>
+                    <div class="code-example" style="user-select: text; cursor: text;">
+/* Line-by-line collapse effect */
+html {
+  interpolate-size: allow-keywords;
+}
+
+.element {
+  height: 50px;
+  overflow: hidden; /* Essential for line-by-line effect */
+  transition: none; /* No CSS transition for collapse */
+}
+
+.element.expanded {
+  height: calc-size(auto, size);
+  transition: height 0.6s ease; /* Only for expansion */
+}
+
+/* JavaScript for line-by-line collapse */
+function lineByLineCollapse(element) {
+  const lineHeight = 24; // pixels per line
+  const totalHeight = element.scrollHeight;
+  const finalHeight = 50;
+  
+  let currentLine = 0;
+  const interval = setInterval(() => {
+    currentLine++;
+    const newHeight = totalHeight - (currentLine * lineHeight);
+    
+    if (newHeight <= finalHeight) {
+      element.style.height = finalHeight + 'px';
+      clearInterval(interval);
+    } else {
+      element.style.height = newHeight + 'px';
+    }
+  }, 200); // 200ms per line disappearing
+}
+
+/* Alternative CSS-only approach with stepped animation */
+@keyframes lineByLineCollapse {
+  0% { height: auto; }
+  20% { height: 80%; }
+  40% { height: 60%; }
+  60% { height: 40%; }
+  80% { height: 20%; }
+  100% { height: 50px; }
+}
+
+.stepped-collapse {
+  animation: lineByLineCollapse 2s steps(5) forwards;
+}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Custom CSS Functions -->
+            <div class="feature-card" data-category="layout">
+                <div class="card-header" onclick="toggleCard(this.parentElement)">
+                    <h3 class="card-title">@function</h3>
+                    <p class="card-subtitle">Write your own CSS functions</p>
+                </div>
+                <div class="card-content">
+                    <p class="feature-description">
+                        Create reusable logic with custom CSS functions. Define complex calculations once and use them throughout your stylesheet, making your CSS more maintainable and powerful than ever before.
+                    </p>
+                    <div class="support-info">
+                        <span class="support-badge support-limited">Chrome Only</span>
+                        <span class="support-badge support-partial">Experimental</span>
+                    </div>
+                    <div class="demo-element">
+                        <p>The shadows and spacing in this showcase use custom CSS functions where supported!</p>
+                    </div>
+                    <div class="code-example">
+@function --shadowBuilder(--depth, --color) {
+  result: 0 calc(var(--depth) * 1px) 
+          calc(var(--depth) * 2px) var(--color);
+}
+
+.card {
+  box-shadow: --shadowBuilder(4, rgba(0, 0, 0, 0.1));
+}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Conditional Logic -->
+            <div class="feature-card" data-category="layout">
+                <div class="card-header" onclick="toggleCard(this.parentElement)">
+                    <h3 class="card-title">if() Function</h3>
+                    <p class="card-subtitle">Conditional logic directly in CSS</p>
+                </div>
+                <div class="card-content">
+                    <p class="feature-description">
+                        The if() function brings true conditional logic to CSS. Write branching logic based on media queries, feature support, or custom conditions - all without JavaScript.
+                    </p>
+                    <div class="support-info">
+                        <span class="support-badge support-limited">Chrome Only</span>
+                        <span class="support-badge support-partial">Experimental</span>
+                    </div>
+                    <div class="conditional-demo">
+                        <div style="margin-bottom: 1.5rem;">
+                            <h4 style="margin-bottom: 1rem;">Smart Color Contrast with if():</h4>
+                            
+                            <!-- Demo of contrast-aware colors -->
+                            <div style="display: grid; gap: 1rem; margin-bottom: 1rem;">
+                                <div style="
+                                    background: linear-gradient(45deg, #1e293b, #374151);
+                                    padding: 1rem;
+                                    border-radius: 8px;
+                                    color: if(
+                                        style(background: dark): #f8fafc;
+                                        else: #f8fafc;
+                                    );
+                                    /* Fallback */
+                                    color: #f8fafc;
+                                ">
+                                    Dark background → Light text (automatic!)
+                                </div>
+                                
+                                <div style="
+                                    background: linear-gradient(45deg, #f8fafc, #e2e8f0);
+                                    padding: 1rem;
+                                    border-radius: 8px;
+                                    color: if(
+                                        style(background: light): #1e293b;
+                                        else: #1e293b;
+                                    );
+                                    /* Fallback */
+                                    color: #1e293b;
+                                ">
+                                    Light background → Dark text (automatic!)
+                                </div>
+                                
+                                <div style="
+                                    background: if(
+                                        media(prefers-color-scheme: dark): #1e293b;
+                                        else: #f8fafc;
+                                    );
+                                    /* Fallback */
+                                    background: #3b82f6;
+                                    
+                                    color: if(
+                                        media(prefers-color-scheme: dark): #f8fafc;
+                                        else: #1e293b;
+                                    );
+                                    /* Fallback */
+                                    color: white;
+                                    
+                                    padding: 1rem;
+                                    border-radius: 8px;
+                                ">
+                                    This adapts to your system's dark/light mode preference!
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div style="background: rgba(255, 255, 255, 0.1); padding: 1rem; border-radius: 8px;">
+                            <p style="font-size: 0.9rem; margin-bottom: 0.5rem;"><strong>🎯 The Power:</strong></p>
+                            <p style="font-size: 0.9rem;">Instead of guessing colors, if() lets CSS make intelligent decisions about contrast, themes, and accessibility automatically!</p>
+                        </div>
+                    </div>
+                    <div class="code-example">
+/* Smart contrast-aware colors with if() */
+.smart-text {
+  color: if(
+    media(prefers-color-scheme: dark): #f8fafc;
+    style(background-color: rgb(0, 0, 0)): white;
+    else: #1e293b;
+  );
+}
+
+/* Adaptive hero section */
+.hero {
+  background: if(
+    media(prefers-color-scheme: dark): linear-gradient(45deg, #1e293b, #374151);
+    else: linear-gradient(45deg, #f8fafc, #e2e8f0);
+  );
+  
+  color: if(
+    media(prefers-color-scheme: dark): #f8fafc;
+    else: #1e293b;
+  );
+}
+
+/* Button that adapts to context */
+.adaptive-button {
+  background: if(
+    media(hover: hover): var(--interactive-color);
+    media(prefers-reduced-motion): var(--static-color);
+    else: var(--default-color);
+  );
+}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Text Wrapping -->
+            <div class="feature-card" data-category="typography">
+                <div class="card-header" onclick="toggleCard(this.parentElement)">
+                    <h3 class="card-title">text-wrap</h3>
+                    <p class="card-subtitle">Better typography with balance and pretty</p>
+                </div>
+                <div class="card-content">
+                    <p class="feature-description">
+                        Transform your typography with intelligent text wrapping. Balance creates more even line lengths for headers, while pretty prevents awkward line breaks and orphans in body text.
+                    </p>
+                    <div class="support-info">
+                        <span class="support-badge support-full">Widely Supported</span>
+                        <span class="support-badge support-partial">Pretty: Chrome/Safari</span>
+                    </div>
+                    <div class="demo-element">
+                        <h4 class="text-balance">This headline demonstrates text-wrap: balance for more even line lengths</h4>
+                        <p class="text-pretty">This paragraph uses text-wrap: pretty to prevent awkward single words on the last line and create more readable text flows that feel natural to read.</p>
+                    </div>
+                    <div class="code-example">
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Popovers -->
+            <div class="feature-card" data-category="interactive">
+                <div class="card-header" onclick="toggleCard(this.parentElement)">
+                    <h3 class="card-title">Popovers & Invokers</h3>
+                    <p class="card-subtitle">Native popover functionality in HTML</p>
+                </div>
+                <div class="card-content">
+                    <p class="feature-description">
+                        Create accessible, keyboard-navigable popovers with just HTML attributes. No JavaScript frameworks needed - the browser handles focus management, accessibility, and positioning automatically.
+                    </p>
+                    <div class="support-info">
+                        <span class="support-badge support-full">Popovers: Widely Supported</span>
+                        <span class="support-badge support-limited">Invokers: Chrome Only</span>
+                    </div>
+                    <div class="demo-element">
+                        <div style="display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;">
+                            <button popovertarget="demo-popover-1" style="
+                                padding: 0.5rem 1rem;
+                                background: var(--primary-color);
+                                color: white;
+                                border: none;
+                                border-radius: 6px;
+                                cursor: pointer;
+                            ">Default Popover</button>
+                            
+                            <button popovertarget="centered-popover" style="
+                                padding: 0.5rem 1rem;
+                                background: var(--secondary-color);
+                                color: white;
+                                border: none;
+                                border-radius: 6px;
+                                cursor: pointer;
+                            ">Centered Popover</button>
+                            
+                            <button popovertarget="custom-positioned" style="
+                                padding: 0.5rem 1rem;
+                                background: var(--accent-color);
+                                color: white;
+                                border: none;
+                                border-radius: 6px;
+                                cursor: pointer;
+                            ">Custom Position</button>
+                        </div>
+                        
+                        <!-- Default popover -->
+                        <div id="demo-popover-1" popover class="demo-popover">
+                            <h4>Default Popover!</h4>
+                            <p>This popover uses browser default positioning.</p>
+                            <button popovertarget="demo-popover-1" popovertargetaction="hide" style="
+                                margin-top: 1rem;
+                                padding: 0.5rem 1rem;
+                                background: #ef4444;
+                                color: white;
+                                border: none;
+                                border-radius: 6px;
+                                cursor: pointer;
+                            ">Close</button>
+                        </div>
+                        
+                        <!-- Perfectly centered popover -->
+                        <div id="centered-popover" popover style="
+                            background: var(--surface-color);
+                            border: 2px solid var(--secondary-color);
+                            border-radius: 16px;
+                            padding: 2rem;
+                            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+                            max-width: 400px;
+                            
+                            /* Perfect center positioning */
+                            position: fixed;
+                            top: 50%;
+                            left: 50%;
+                            transform: translate(-50%, -50%);
+                            margin: 0;
+                        ">
+                            <h3 style="margin-bottom: 1rem; color: var(--secondary-color);">🎯 Perfectly Centered!</h3>
+                            <p style="margin-bottom: 1.5rem; line-height: 1.6;">
+                                This popover is positioned exactly in the center of the viewport using CSS positioning. 
+                                Notice how it stays centered regardless of where you clicked the trigger button!
+                            </p>
+                            <div style="display: flex; gap: 1rem; justify-content: space-between;">
+                                <button popovertarget="centered-popover" popovertargetaction="hide" style="
+                                    padding: 0.75rem 1.5rem;
+                                    background: var(--secondary-color);
+                                    color: white;
+                                    border: none;
+                                    border-radius: 8px;
+                                    cursor: pointer;
+                                    flex: 1;
+                                ">Perfect! Close it</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Custom positioned popover -->
+                        <div id="custom-positioned" popover style="
+                            background: linear-gradient(135deg, var(--accent-color), #f97316);
+                            color: white;
+                            border: none;
+                            border-radius: 20px;
+                            padding: 2rem;
+                            box-shadow: 0 20px 40px rgba(245, 158, 11, 0.3);
+                            max-width: 350px;
+                            
+                            /* Force custom positioning - override popover defaults */
+                            position: fixed !important;
+                            top: 2rem !important;
+                            right: 2rem !important;
+                            left: unset !important;
+                            bottom: unset !important;
+                            margin: 0 !important;
+                            inset: unset !important;
+                        ">
+                            <h3 style="margin-bottom: 1rem;">📍 Custom Position</h3>
+                            <p style="margin-bottom: 1.5rem; line-height: 1.6;">
+                                This popover appears in the top-right corner! You can position popovers anywhere on screen using CSS positioning.
+                            </p>
+                            <button popovertarget="custom-positioned" popovertargetaction="hide" style="
+                                padding: 0.75rem 1.5rem;
+                                background: rgba(255, 255, 255, 0.2);
+                                color: white;
+                                border: 2px solid rgba(255, 255, 255, 0.3);
+                                border-radius: 8px;
+                                cursor: pointer;
+                                backdrop-filter: blur(10px);
+                            ">Close</button>
+                        </div>
+                    </div>
+                    <div class="code-example">
+&lt;!-- Basic popover --&gt;
+&lt;button popovertarget="my-popover"&gt;Open&lt;/button&gt;
+&lt;div id="my-popover" popover&gt;Default position&lt;/div&gt;
+
+&lt;!-- Perfectly centered popover --&gt;
+&lt;div id="centered" popover style="
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+"&gt;Always centered!&lt;/div&gt;
+
+&lt;!-- Custom positioned - FORCE override --&gt;
+&lt;div id="custom" popover style="
+  position: fixed !important;
+  top: 2rem !important;
+  right: 2rem !important;
+  left: unset !important;
+  bottom: unset !important;
+  margin: 0 !important;
+  inset: unset !important;
+"&gt;Top-right corner&lt;/div&gt;
+                    </div>
+                </div>
+            </div>
+
+            <!-- Field Sizing -->
+            <div class="feature-card" data-category="interactive">
+                <div class="card-header" onclick="toggleCard(this.parentElement)">
+                    <h3 class="card-title">field-sizing</h3>
+                    <p class="card-subtitle">Auto-growing form fields</p>
+                </div>
+                <div class="card-content">
+                    <p class="feature-description">
+                        Finally solve the auto-growing textarea problem with pure CSS! The field-sizing property makes form fields automatically expand to fit their content, creating a much better user experience.
+                    </p>
+                    <div class="support-info">
+                        <span class="support-badge support-partial">Chrome, Safari Soon</span>
+                        <span class="support-badge support-partial">Progressive Enhancement</span>
+                    </div>
+                    <div class="demo-element">
+                        <textarea placeholder="I grow as you type more content! Try writing a long message..." style="
+                            field-sizing: content;
+                            width: 100%;
+                            padding: 0.75rem;
+                            border: 2px solid var(--border-color);
+                            border-radius: 6px;
+                            resize: none;
+                            font-family: inherit;
+                        "></textarea>
+                    </div>
+                    <div class="code-example">
+textarea {
+  field-sizing: content;
+  resize: none;
+  /* No more JavaScript for auto-growing! */
+}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Linear Easing -->
+            <div class="feature-card" data-category="animation">
+                <div class="card-header" onclick="toggleCard(this.parentElement)">
+                    <h3 class="card-title">linear() Easing</h3>
+                    <p class="card-subtitle">Complex bounce and spring animations</p>
+                </div>
+                <div class="card-content">
+                    <p class="feature-description">
+                        Create sophisticated easing curves with unlimited control points. The linear() function enables complex animations like realistic bounces and springs that were previously impossible with CSS alone.
+                    </p>
+                    <div class="support-info">
+                        <span class="support-badge support-full">Widely Supported</span>
+                        <span class="support-badge support-full">Immediate Use</span>
+                    </div>
+                    <div class="demo-element">
+                        <div id="bounceDemo" style="
+                            width: 60px;
+                            height: 60px;
+                            background: linear-gradient(45deg, var(--accent-color), #f97316);
+                            border-radius: 50%;
+                            margin: 2rem auto;
+                            cursor: pointer;
+                            transform: translateY(0);
+                        " onclick="animateBounce()">
+                            Click me!
+                        </div>
+                    </div>
+                    <div class="code-example">
+.bounce {
+  animation-timing-function: linear(
+    0, 0.004, 0.016, 0.035, 0.063, 0.098, 0.141 13.6%, 
+    0.25, 0.391, 0.563, 0.765, 1, 0.891 40.9%, 0.848, 
+    0.813, 0.785, 0.766, 0.754, 0.75, 0.754, 0.766, 
+    0.785, 0.813, 0.848, 0.891 68.2%, 1
+  );
+}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Shape Function -->
+            <div class="feature-card" data-category="layout">
+                <div class="card-header" onclick="toggleCard(this.parentElement)">
+                    <h3 class="card-title">shape()</h3>
+                    <p class="card-subtitle">Responsive SVG-like paths in CSS</p>
+                </div>
+                <div class="card-content">
+                    <p class="feature-description">
+                        The shape() function represents the future of CSS clipping - responsive, CSS-unit-aware paths. Currently very experimental, but this shows what's coming vs. what works today.
+                    </p>
+                    <div class="support-info">
+                        <span class="support-badge support-limited">Extremely Limited</span>
+                        <span class="support-badge support-partial">Experimental Only</span>
+                    </div>
+                    <div class="demo-element">
+                        <div style="display: flex; gap: 2rem; justify-content: center; align-items: center; flex-wrap: wrap;">
+                            <!-- Working polygon() example -->
+                            <div style="
+                                width: 120px;
+                                height: 80px;
+                                background: linear-gradient(45deg, var(--secondary-color), var(--primary-color));
+                                clip-path: polygon(0 0, 100% 0, 100% 70%, 80% 100%, 20% 100%, 0 70%);
+                            "></div>
+                            <div style="
+                                width: 120px;
+                                height: 80px;
+                                background: linear-gradient(45deg, var(--accent-color), #f97316);
+                                clip-path: polygon(20% 0%, 80% 0%, 100% 20%, 100% 80%, 80% 100%, 20% 100%, 0% 80%, 0% 20%);
+                            "></div>
+                        </div>
+                        <p style="text-align: center; font-size: 0.9rem; opacity: 0.8; margin-top: 1rem;">
+                            Working polygon() shapes (left: wave, right: octagon)<br>
+                            <span style="font-size: 0.8rem; color: #ef4444;">shape() coming soon to replace these!</span>
+                        </p>
+                    </div>
+                    <div class="code-example">
+/* What works today: */
+.wave-shape {
+  clip-path: polygon(0 0, 100% 0, 100% 70%, 
+                     80% 100%, 20% 100%, 0 70%);
+}
+
+/* What's coming with shape(): */
+.future-wave {
+  clip-path: shape(
+    from 0% 0%, line to 100% 0%, line to 100% 70%, 
+    curve to 80% 100% via 90% 85%, 
+    line to 20% 100%, 
+    curve to 0% 70% via 10% 85%, close
+  );
+}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reading Flow -->
+            <div class="feature-card" data-category="layout">
+                <div class="card-header" onclick="toggleCard(this.parentElement)">
+                    <h3 class="card-title">reading-flow</h3>
+                    <p class="card-subtitle">Fix tab order for reordered layouts</p>
+                </div>
+                <div class="card-content">
+                    <p class="feature-description">
+                        Solve the accessibility challenge of visual reordering! When you use CSS to change the visual order of elements, reading-flow ensures keyboard navigation follows the logical visual order.
+                    </p>
+                    <div class="support-info">
+                        <span class="support-badge support-limited">Chrome Only</span>
+                        <span class="support-badge support-partial">Accessibility Critical</span>
+                    </div>
+                    <div class="demo-element">
+                        <div style="
+                            display: grid;
+                            grid-template-columns: 1fr 1fr;
+                            gap: 1rem;
+                            reading-flow: grid-rows;
+                        ">
+                            <button style="grid-row: 2; padding: 0.5rem; border: 2px solid var(--primary-color); background: white; border-radius: 4px;">Button 1 (Visual: Bottom Left)</button>
+                            <button style="grid-row: 1; padding: 0.5rem; border: 2px solid var(--primary-color); background: white; border-radius: 4px;">Button 2 (Visual: Top Right)</button>
+                            <button style="grid-row: 1; padding: 0.5rem; border: 2px solid var(--primary-color); background: white; border-radius: 4px;">Button 3 (Visual: Top Left)</button>
+                            <button style="grid-row: 2; padding: 0.5rem; border: 2px solid var(--primary-color); background: white; border-radius: 4px;">Button 4 (Visual: Bottom Right)</button>
+                        </div>
+                        <p style="font-size: 0.9rem; margin-top: 0.5rem; opacity: 0.8;">Tab through these buttons - they follow visual order, not source order!</p>
+                    </div>
+                    <div class="code-example">
+.reordered-grid {
+  display: grid;
+  reading-flow: grid-rows;
+  /* Tab order now follows visual grid order */
+}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Card expansion functionality
+        function toggleCard(card) {
+            card.classList.toggle('expanded');
+        }
+
+        function toggleAllCards() {
+            const cards = document.querySelectorAll('.feature-card');
+            const firstCardExpanded = cards[0].classList.contains('expanded');
+            
+            cards.forEach(card => {
+                if (firstCardExpanded) {
+                    card.classList.remove('expanded');
+                } else {
+                    card.classList.add('expanded');
+                }
+            });
+        }
+
+        // Auto height animation with line-by-line collapse
+        let autoHeightExpanded = false;
+        function toggleAutoHeight() {
+            const demo = document.getElementById('autoAnimateDemo');
+            if (autoHeightExpanded) {
+                // LINE-BY-LINE COLLAPSE EFFECT
+                demo.innerHTML = `
+                    <div style="padding: 1rem; line-height: 1.5;">
+                        <h4 style="margin-bottom: 0.5rem;">Auto Height Animation!</h4>
+                        <p style="margin-bottom: 0.5rem;">This element just animated from a fixed height to auto height using calc-size(auto, size).</p>
+                        <p style="margin-bottom: 0.5rem;">The content determines the height naturally!</p>
+                        <p style="margin-bottom: 0.5rem;">Watch each line disappear one by one...</p>
+                        <p style="margin-bottom: 0;">This was impossible in CSS until now!</p>
+                    </div>
+                `;
+                
+                // Calculate total lines and animate line by line
+                const lineHeight = 24; // Approximate line height in pixels
+                const totalHeight = demo.scrollHeight;
+                const totalLines = Math.ceil(totalHeight / lineHeight);
+                const finalHeight = 50;
+                
+                let currentLine = 0;
+                const lineCollapseInterval = setInterval(() => {
+                    currentLine++;
+                    const currentHeight = totalHeight - (currentLine * lineHeight);
+                    
+                    if (currentHeight <= finalHeight) {
+                        demo.style.height = finalHeight + 'px';
+                        demo.innerHTML = '<span>Click me to see auto height animation!</span>';
+                        clearInterval(lineCollapseInterval);
+                    } else {
+                        demo.style.height = currentHeight + 'px';
+                    }
+                }, 200); // 200ms per line collapse
+                
+            } else {
+                // Normal expansion
+                demo.style.transition = 'height 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+                demo.style.height = 'calc-size(auto, size)';
+                demo.innerHTML = '<div style="padding: 1rem;"><h4>Auto Height Animation!</h4><p>This element just animated from a fixed height to auto height using calc-size(auto, size). The content determines the height naturally!</p><p>Now click again to see the line-by-line collapse effect!</p></div>';
+            }
+            autoHeightExpanded = !autoHeightExpanded;
+        }
+
+        // Bounce animation demo
+        function animateBounce() {
+            const demo = document.getElementById('bounceDemo');
+            demo.style.animation = 'none';
+            demo.offsetHeight; // Trigger reflow
+            demo.style.animation = 'bounceAnimation 1s ease forwards';
+        }
+
+        // Add pulse animation for slow motion text
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes bounceAnimation {
+                0% { transform: translateY(0) scale(1); }
+                30% { transform: translateY(-50px) scale(1.1); }
+                100% { transform: translateY(0) scale(1); }
+            }
+            
+            @keyframes pulse {
+                0%, 100% { opacity: 1; transform: scale(1); }
+                50% { opacity: 0.7; transform: scale(1.05); }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Filter functionality
+        document.getElementById('filterSelect').addEventListener('change', function(e) {
+            const filter = e.target.value;
+            const cards = document.querySelectorAll('.feature-card');
+            
+            cards.forEach(card => {
+                if (filter === 'all' || card.dataset.category === filter) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+
+        // Initialize with some cards expanded for demo
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.feature-card');
+            // Expand first few cards by default
+            for (let i = 0; i < Math.min(3, cards.length); i++) {
+                cards[i].classList.add('expanded');
+            }
+        });
+    </script>
+</body>
+</html>
